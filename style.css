@@ -500,3 +500,158 @@ p{color:var(--muted);line-height:1.9}
   .envelope{width:min(430px,88vw);height:min(275px,57vw);min-height:190px}
   .envelope.is-opening .letter{transform:translateY(-90%)}
 }
+
+
+/* Homenagem especial ao pai — cartão de memória antes da fotografia 07 */
+.gallery-grid .father-tribute{
+  grid-column:span 2;
+  grid-row:span 1;
+  min-width:0;
+  min-height:220px;
+  padding:clamp(22px,3vw,38px);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:flex-start;
+  position:relative;
+  overflow:hidden;
+  color:#f8eee2;
+  text-align:left;
+  border:1px solid #c4a36a;
+  background:
+    radial-gradient(ellipse at 100% 0%,#71324988 0%,transparent 58%),
+    linear-gradient(135deg,#52182d 0%,#32101f 100%);
+  box-shadow:0 14px 32px #12040b55;
+}
+.father-tribute:after{
+  content:"“";
+  position:absolute;
+  right:20px;
+  top:-42px;
+  color:#d9bd8a22;
+  font:200px/1 var(--display);
+  pointer-events:none;
+}
+.father-tribute .tribute-ornament{
+  color:var(--gold-light);
+  font-size:18px;
+  margin-bottom:10px;
+}
+.father-tribute .eyebrow{
+  color:var(--gold-light);
+  font-size:8px;
+  letter-spacing:.2em;
+  margin-bottom:10px;
+}
+.father-tribute h3{
+  color:#fff5e8;
+  font:500 clamp(22px,2.4vw,31px)/1.15 var(--serif);
+  letter-spacing:-.02em;
+  margin:0 0 13px;
+}
+.father-tribute p{
+  max-width:680px;
+  color:#eadbd0;
+  font:400 11px/1.75 var(--sans);
+  margin:0 0 8px;
+}
+.father-tribute .tribute-signature{
+  margin-top:5px;
+  color:#e0c18c;
+  font:italic 23px/1.2 var(--display);
+}
+@media(max-width:680px){
+  .gallery-grid .father-tribute{
+    grid-column:1 / -1;
+    grid-row:auto;
+    min-height:0;
+    padding:25px 22px;
+  }
+  .father-tribute p{font-size:10px}
+}
+@media(max-width:420px){
+  .gallery-grid .father-tribute{padding:22px 18px}
+  .father-tribute h3{font-size:24px}
+}
+
+
+/* ===== CORREÇÃO EXCLUSIVA: FOTOGRAFIAS VERTICAIS DA GALERIA ===== */
+.gallery-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-auto-rows:auto;
+  align-items:start;
+}
+.gallery-grid .gallery-card,
+.gallery-grid .gallery-card.gallery-tall,
+.gallery-grid .gallery-card.gallery-wide{
+  grid-column:auto;
+  grid-row:auto;
+  width:100%;
+  height:auto;
+  min-width:0;
+  aspect-ratio:3 / 4;
+  overflow:hidden;
+  padding:0;
+  border:6px solid #f4eadb;
+  background:#d7c3a8;
+}
+.gallery-grid .gallery-card .photo-slot{
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:50% 50%;
+  transform:none;
+}
+.gallery-grid .gallery-card:hover .photo-slot{
+  transform:scale(1.025);
+  transition:transform .45s ease;
+}
+.gallery-grid .father-tribute{
+  grid-column:span 2;
+}
+@media(max-width:900px){
+  .gallery-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:14px;
+  }
+  .gallery-grid .gallery-card,
+  .gallery-grid .gallery-card.gallery-tall,
+  .gallery-grid .gallery-card.gallery-wide{
+    aspect-ratio:3 / 4;
+  }
+  .gallery-grid .gallery-card:last-child:nth-child(odd){
+    grid-column:auto;
+    width:100%;
+    justify-self:stretch;
+  }
+}
+@media(max-width:560px){
+  .gallery-grid{
+    grid-template-columns:1fr;
+    gap:16px;
+  }
+  .gallery-grid .gallery-card,
+  .gallery-grid .gallery-card.gallery-tall,
+  .gallery-grid .gallery-card.gallery-wide{
+    width:100%;
+    aspect-ratio:3 / 4;
+  }
+  .gallery-grid .gallery-card:last-child:nth-child(odd){
+    grid-column:auto;
+    width:100%;
+  }
+  .gallery-grid .father-tribute{
+    grid-column:1 / -1;
+  }
+}
+
+
+/* Correção pontual: impedir que as linhas fixas da galeria sobreponham as fotos. */
+.gallery-grid{
+  grid-template-rows:none !important;
+  grid-auto-rows:max-content !important;
+  grid-auto-flow:row;
+}
